@@ -1,1 +1,26 @@
+name: Publish NuGet package
 
+on:
+  push:
+    tags: [ 'v*' ]        # runs when you push a tag like v1.0.1
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history helps Source Link / versioning tools
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test
+        run: dotnet test -c Release
+
+      - name: Pack (version taken from the tag, e.g. v1.0.1 -> 1.0.1)
+        run: dotnet pack src/TabGen.StringUtils -c Release -o artifacts -p:Version=${GITHUB_REF_NAME#v}
+
+      - name: Push
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
