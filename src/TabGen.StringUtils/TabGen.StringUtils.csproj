@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- ===== Package identity ===== -->
+    <PackageId>TabGen.StringUtils</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>shjuka</Authors>
+    <Company>shjuka</Company>
+    
+    <!-- ===== Description shown on nuget.org and in search ===== -->
+    <Description>Small, dependency-free string extension methods (Truncate, IsBlank, ...).</Description>
+    <PackageTags>string;extensions;utilities</PackageTags>
+
+    <!-- ===== Links ===== -->
+    <PackageProjectUrl>https://github.com/shjuka/StringUtils</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/shjuka/StringUtils</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <!-- ===== License / readme / icon (files added in step 6) ===== -->
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+
+    <!-- ===== Release notes for this version ===== -->
+    <PackageReleaseNotes>Initial release.</PackageReleaseNotes>
+
+    <!-- ===== Debugging support (symbols + Source Link) ===== -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+
+    <!-- ===== Catches accidental breaking changes between versions ===== -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <!-- Include the readme and icon inside the package -->
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  
+  
+</Project>

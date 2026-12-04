@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TabGen.StringUtils/TabGen.StringUtils.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TabGen.StringUtils.Tests/TabGen.StringUtils.Tests.csproj" />
+  </Folder>
+</Solution>
