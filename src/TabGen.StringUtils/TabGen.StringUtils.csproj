@@ -36,6 +36,9 @@
 
     <!-- ===== Catches accidental breaking changes between versions ===== -->
     <EnablePackageValidation>true</EnablePackageValidation>
+
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true' Or '$(TF_BUILD)' == 'true'">true</ContinuousIntegrationBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <!-- Include the readme and icon inside the package -->
